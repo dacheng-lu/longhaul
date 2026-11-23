@@ -51,3 +51,21 @@ Use these as inspirations, not automatic dependencies:
 
 Verify current compatibility and source before adopting code. Keep the skill portable rather than binding it to an assumed MCP or model release.
 
+
+## Measured delegation choice
+
+For a repeatable task where comparing delegation is itself authorized and affordable,
+record the task, acceptance check, deadline, model and estimated measurement cost before
+running a probe. If three independent solo attempts all pass the same check within the
+same budget, record their timings, token usage when available, and choose solo for this
+measured task. Three successes are limited evidence, not a general guarantee. Reuse
+existing comparable measurements where available. Do not repeat consequential or costly
+work merely to satisfy a sample count; if a probe is inappropriate, record uncertainty
+and decide from available evidence.
+
+If comparison remains justified, use the same task inputs, acceptance checks and wall
+budget for each arm. Record pass rate, elapsed time, token usage when available and merge
+conflicts. Note deviations and unavailable measurements. The small single-model Flask
+experiment in [agent-harness-lab](https://github.com/dacheng-lu/agent-harness-lab/blob/f708c634ad7b3872810cff1c096e5175926483a4/reports/REPORT_BUDGET.md)
+provides one example, not a universal threshold. User instructions and host delegation
+limits take precedence.
