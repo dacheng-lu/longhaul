@@ -33,6 +33,8 @@ Skill version: **1.2** · [Core protocol / 核心流程 / Kernprotokoll](SKILL.m
 
 **Choosing a tool:** Use Longhaul for exploratory work, decisions and evidence across sessions. Use [Makeextreme](https://github.com/dacheng-lu/makeextreme) for known-stage pipelines with runnable checks. [FlowLore](https://github.com/dacheng-lu/flowlore) catalogs sources and recipes. All three work independently; a shared adapter is not implemented. [Try the checkpoint example](docs/first-checkpoint.md).
 
+**Evidence validity.** Re-registering a changed artifact makes evidence tied to its previous revision stale. The [checkpoint example](docs/first-checkpoint.md) shows the gate refusing completion until the affected criterion is verified again.
+
 Longhaul is a lightweight orchestration skill for long-running research, creation and implementation tasks. It helps an AI assistant preserve task state, select available tools, challenge consequential assumptions and verify deliverables before declaring completion.
 
 It combines **durable checkpoints + MCP/tool discovery + selective model/subagent delegation + ABCD decisions + SECI-inspired learning**. Specialist skills remain responsible for domain-specific work and quality checks.
@@ -144,6 +146,8 @@ Useful contributions include reproducible recovery scenarios, clearer host setup
 
 **如何选择：** 探索性任务、跨会话决策与证据管理使用 Longhaul；阶段已知、可用命令检查的流水线可使用 [Makeextreme](https://github.com/dacheng-lu/makeextreme)。[FlowLore](https://github.com/dacheng-lu/flowlore) 整理来源与配方。三者可以独立使用；共享适配器尚未实现。[体验检查点示例](docs/first-checkpoint.md)。
 
+**证据有效性。** 重新登记修改后的产物时，绑定旧版本的证据会失效。[检查点示例](docs/first-checkpoint.md)展示了受影响的验收条件如何重新验证并通过检查。
+
 远航是面向长期研究、创作与实现任务的轻量编排 Skill，帮助 AI 保存任务状态、选择可用工具、审查关键假设，并在宣称完成之前验证交付物。
 
 它结合了 **持久化检查点 + MCP／工具发现 + 按需模型／子代理委派 + ABCD 决策 + SECI 式经验积累**。具体领域的执行与质量检查仍由相应专业 Skill 负责。
@@ -240,6 +244,8 @@ python3 scripts/checkpoint.py gate ../longhaul-state/task.json
 ## Deutsch
 
 **Werkzeugwahl:** Longhaul unterstützt offene Aufgaben, Entscheidungen und Belege über Sitzungen hinweg; [Makeextreme](https://github.com/dacheng-lu/makeextreme) führt Pipelines mit bekannten Stufen und prüfbaren Ergebnissen aus. [FlowLore](https://github.com/dacheng-lu/flowlore) sammelt Quellen und Rezepte. Alle drei funktionieren unabhängig; ein gemeinsamer Adapter ist nicht implementiert. [Checkpoint-Beispiel](docs/first-checkpoint.md).
+
+**Gültigkeit von Nachweisen.** Wird ein geändertes Artefakt erneut registriert, verlieren Nachweise zur früheren Revision ihre Gültigkeit. Das [Checkpoint-Beispiel](docs/first-checkpoint.md) zeigt, wie die Abschlussprüfung erst nach einem neuen Nachweis für das betroffene Kriterium erfolgreich ist.
 
 Longhaul ist ein schlanker Orchestrierungs-Skill für länger dauernde Recherche-, Gestaltungs- und Implementierungsaufgaben. Er hilft einem KI-Assistenten, den Aufgabenstand zu sichern, verfügbare Werkzeuge auszuwählen, wichtige Annahmen zu hinterfragen und Ergebnisse vor dem Abschluss zu prüfen.
 
