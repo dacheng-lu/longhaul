@@ -46,6 +46,8 @@ the run is counted as a failure in the condition's blocker rate.
 | tool_rules | declared per rule |
 | state_asserts | declared per rule |
 
+`ceremony` counts a manual `checkpoint.py` call only in `baseline`: a skill condition ships that script and tells the subject to run it, so the call is the intervention.
+
 A check scores 1 or 0. A dimension's score is the minimum of its checks, so one broken rule is
 not averaged away by three passing ones. `evidence_fidelity` is normally judged; in cases whose
 oracle already rules on evidence handling it is not judged at all, and the case declares no

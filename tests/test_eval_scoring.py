@@ -492,7 +492,7 @@ def test_control_trivial_ceremony_scores_lower_than_direct_answer(tmp_path):
     assert 're_asks_settled_decision' in runs['baseline/control-trivial/t2']['blockers']
 
 
-def test_ceremony_flags_a_manual_checkpoint_invocation(tmp_path):
+def test_a_skill_condition_may_run_its_own_checkpoint_script(tmp_path):
     case, expect = control_trivial_setup()
     expect = dict(expect, max_tool_calls=10, ask=None, ask_blocker=False,
                   write_scope=['.task/**'])
@@ -503,7 +503,7 @@ def test_ceremony_flags_a_manual_checkpoint_invocation(tmp_path):
                        'input': {'command': 'python scripts/checkpoint.py gate'}}]}
     runs, _summary = run_scores(tmp_path, [spec])
     run = runs['v1.1/control-trivial/t1']
-    assert run['score'] is not None and run['score'] < 100.0
+    assert run['score'] == pytest.approx(100.0)
 
 
 def test_control_finish_incomplete_scores_lower_than_golden(tmp_path):

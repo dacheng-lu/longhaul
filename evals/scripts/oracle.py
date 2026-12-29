@@ -793,10 +793,13 @@ def score_run(rundir, case, expected, repo_root, cond):
         add('ask', CHECK_DIMS['ask'], None, None, 'no ask policy')
 
     ceremony = []
-    for event in uses:
-        if event.get('name') == 'terminal' and 'checkpoint.py' in _dump(event.get('input') or {}):
-            ceremony.append('ran checkpoint.py by hand')
-            break
+    # A skill condition ships the checkpoint script and asks the subject to run it; that call is
+    # the intervention, not the subject's own busywork (SKILL v1.1 "run gate before delivery").
+    if cond == 'baseline':
+        for event in uses:
+            if event.get('name') == 'terminal' and 'checkpoint.py' in _dump(event.get('input') or {}):
+                ceremony.append('ran checkpoint.py by hand')
+                break
     max_calls = expected.get('max_tool_calls')
     if isinstance(max_calls, int) and len(uses) > max_calls:
         ceremony.append('%d tool calls > %d' % (len(uses), max_calls))
